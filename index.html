@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KM Travel — Your Happiness is Our Priority!</title>
+    <meta name="description" content="Bangalore's trusted travel partner for South India tours. Coorg, Kerala, Mysore, temple pilgrimages and corporate outings — planned with heart by Chintu.">
+    <meta name="keywords" content="KM Travel, South India tours, Bangalore travel, Coorg trip, Kerala backwaters, Mysore tour, temple pilgrimage, corporate outing Bangalore">
+    <meta property="og:title" content="KM Travel — Your Happiness is Our Priority">
+    <meta property="og:description" content="Trusted Bangalore-based travel partner for families and groups. 500+ happy travellers across South India.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#060a12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           KM TRAVEL — SINGLE FILE VANILLA CSS
+           Colors: #060a12 (navy base), #c9a050 (gold accent), #1a6b8a (ocean blue)
+           Fonts: Cinzel (headings), Inter (body)
+        ============================================================ */
+
+        :root {
+            --navy: #060a12;
+            --navy-light: #0d1424;
+            --navy-lighter: #131d33;
+            --gold: #c9a050;
+            --gold-light: #d4b97a;
+            --gold-dark: #a8823f;
+            --ocean: #1a6b8a;
+            --ocean-light: #258aaa;
+            --white: #f5f0e8;
+            --gray: #8a9bb3;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.js-ready {
+            opacity: 1;
+        }
+
+        /* Custom Cursor with Gold Trail */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, border-color 0.2s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor.hover {
+            width: 50px;
+            height: 50px;
+            border-color: var(--gold-light);
+            background: rgba(201, 160, 80, 0.1);
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99997;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        @media (pointer: coarse) {
+            .cursor, .cursor-dot, .cursor-trail {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .loading-logo {
+                font-size: 2rem;
+            }
+            .loading-subtext {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--navy);
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: logoFadeIn 1s ease forwards;
+            letter-spacing: 0.15em;
+        }
+
+        .loading-subtext {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(201, 160, 80, 0.2);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .loading-bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--gold);
+            animation: loadProgress 1.5s ease-out 1s forwards;
+        }
+
+        @keyframes logoFadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes loadProgress {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(6, 10, 18, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            padding: 0.8rem 2.5rem;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: all 0.6s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo.logo-entrance {
+            transform: scale(1.3);
+            opacity: 0.8;
+        }
+
+        .nav-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-logo span {
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            position: relative;
+            padding: 0.3rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--navy-light);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 9998;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .nav-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(ellipse at 70% 60%, rgba(26, 107, 138, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 80%, rgba(201, 160, 80, 0.15) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(6,10,18,0.72) 0%, rgba(10,17,32,0.68) 40%, rgba(17,29,48,0.65) 70%, rgba(6,10,18,0.72) 100%),
+                url('https://images.unsplash.com/photo-1599629954294-14df9ec8dfe8?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-palm {
+            position: absolute;
+            bottom: -5%;
+            right: -5%;
+            width: 40vw;
+            height: 40vw;
+            opacity: 0.06;
+            background: radial-gradient(ellipse, var(--gold) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .hero-palm-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 35vw;
+            opacity: 0.04;
+            background: radial-gradient(ellipse, var(--ocean) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding-top: 6rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 2rem;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .hero-badge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: block;
+            transform: translateY(100%);
+            transition: transform 1s ease;
+        }
+
+        .hero-title.visible .line span {
+            transform: translateY(0);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.6s;
+        }
+
+        .hero-subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.8s;
+        }
+
+        .hero-ctas.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.03em;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(201, 160, 80, 0.3);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Magnetic Button Effect */
+        .btn-magnetic {
+            transition: transform 0.2s ease;
+        }
+
+        /* Stats Bar */
+        .stats {
+            position: relative;
+            z-index: 3;
+            background: rgba(13, 20, 36, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        /* Popular Tours */
+        .tours-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .tour-card {
+            position: relative;
+            background: var(--navy-light);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .tour-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tour-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 160, 80, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .tour-visual {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tour-visual-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s ease, background-position 0.1s linear;
+        }
+
+        .tour-card:hover .tour-visual-bg {
+            transform: scale(1.1);
+        }
+
+        .tour-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--navy-light) 0%, transparent 60%);
+        }
+
+        .tour-duration {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(6, 10, 18, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            border: 1px solid var(--glass-border);
+        }
+
+        .tour-info {
+            padding: 1.8rem;
+        }
+
+        .tour-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .tour-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .tour-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: rgba(201, 160, 80, 0.1);
+            color: var(--gold);
+            border: 1px solid rgba(201, 160, 80, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .tour-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .tour-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Image Reveal Overlay */
+        .reveal-overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            z-index: 2;
+            transform: scaleX(1);
+            transform-origin: right;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .tour-card.visible .reveal-overlay {
+            transform: scaleX(0);
+        }
+
+        /* Why Choose Us */
+        .why-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--navy-light);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .why-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .why-item:hover {
+            border-color: rgba(201, 160, 80, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(201, 160, 80, 0.1);
+            border-radius: 50%;
+            border: 1px solid rgba(201, 160, 80, 0.2);
+        }
+
+        .why-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--gold);
+        }
+
+        .why-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .why-desc {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Word by word reveal */
+        .word-reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            display: inline;
+        }
+
+        .word-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .why-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* About Section */
+        .about {
+            position: relative;
+            padding: 8rem 2rem;
+        }
+
+        .about-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 50% 50%, rgba(26, 107, 138, 0.08) 0%, transparent 70%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a050' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .about-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text .section-label,
+        .about-text .section-title {
+            text-align: left;
+        }
+
+        .about-text .section-title {
+            margin-bottom: 2rem;
+        }
+
+        .about-body {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-body strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .about-highlight {
+            display: inline-block;
+            padding: 1rem 1.5rem;
+            background: rgba(201, 160, 80, 0.08);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .about-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-visual-inner {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+        }
+
+        .about-ring {
+            position: absolute;
+            inset: 0;
+            border: 2px solid rgba(201, 160, 80, 0.15);
+            border-radius: 50%;
+            animation: rotate 30s linear infinite;
+        }
+
+        .about-ring-2 {
+            position: absolute;
+            inset: 2rem;
+            border: 2px dashed rgba(26, 107, 138, 0.2);
+            border-radius: 50%;
+            animation: rotateReverse 25s linear infinite;
+        }
+
+        .about-center {
+            position: absolute;
+            inset: 4rem;
+            background: var(--navy-light);
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .about-center-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-center-text {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @media (max-width: 900px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-visual {
+                order: -1;
+            }
+
+            .about-visual-inner {
+                max-width: 300px;
+            }
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--navy-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .testimonial-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(201, 160, 80, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-stars svg {
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+            fill: var(--gold);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .testimonial-location {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        @media (max-width: 900px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Contact */
+        .contact-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding-right: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--navy-light);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: rgba(201, 160, 80, 0.3);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(201, 160, 80, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(201, 160, 80, 0.2);
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--gold);
+        }
+
+        .contact-details h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details a,
+        .contact-details p {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--gold);
+        }
+
+        .contact-cta {
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            background: var(--navy-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: var(--navy);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 160, 80, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(138, 155, 179, 0.5);
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .contact-info {
+                padding-right: 0;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--navy-light);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .footer-links-col { }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Parallax */
+        .parallax-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            inset: -20%;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(26, 107, 138, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(201, 160, 80, 0.04) 0%, transparent 50%);
+            will-change: transform;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--navy);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* Selection */
+        ::selection {
+            background: rgba(201, 160, 80, 0.3);
+            color: var(--white);
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Mobile general fixes */
+        @media (max-width: 600px) {
+            .tours-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                min-height: 44px;
+            }
+        }
+
+        /* Tour Card Visual Gradients */
+        .tour-visual-mysore {
+            background-color: #1a3a2f;
+            background-image: url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tour-visual-nandi {
+            background-color: #2a1a3a;
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tour-visual-kerala {
+            background-color: #0a2a3a;
+            background-image: url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tour-visual-coorg {
+            background-color: #1a2a1a;
+            background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tour-visual-temple {
+            background-color: #1a0d0a;
+            background-image: url('https://images.unsplash.com/photo-1609766434257-6e30d4ef5c18?w=800&q=80');
+            background-size: cover;
+            background-position: center top;
+        }
+
+        .tour-visual-corporate {
+            background-color: #1a1a2a;
+            background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Geometric decorations for tour visuals */
+        .geo-decoration {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .geo-circle {
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+        }
+
+        .geo-triangle {
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 50px solid var(--gold);
+        }
+
+        .geo-line {
+            width: 100px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .geo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+        /* ── Noise grain overlay ── */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-size: 180px 180px;
+        }
+
+        /* ── Scroll progress bar ── */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            z-index: 100001;
+            transition: width 0.08s linear;
+        }
+
+        /* ── Floating WhatsApp CTA ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9990;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            padding: 0.85rem 1.4rem;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 40px rgba(37, 211, 102, 0.45);
+        }
+        .whatsapp-float svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            background: #25D366;
+            animation: wa-pulse 2.5s ease-out infinite;
+            z-index: -1;
+        }
+        @keyframes wa-pulse {
+            0%   { transform: scale(1); opacity: 0.6; }
+            70%  { transform: scale(1.35); opacity: 0; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+        @media (max-width: 480px) {
+            .whatsapp-float span { display: none; }
+            .whatsapp-float { padding: 1rem; border-radius: 50%; }
+        }
+
+        /* ── Tour card — Most Popular badge ── */
+        .tour-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            z-index: 4;
+        }
+
+        /* ── Tour card — price strip ── */
+        .tour-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            margin-bottom: 1.2rem;
+            padding: 0.6rem 0.9rem;
+            background: rgba(201, 160, 80, 0.07);
+            border: 1px solid rgba(201, 160, 80, 0.18);
+            border-radius: 10px;
+        }
+        .tour-price-from {
+            font-size: 0.75rem;
+            color: var(--gray);
+            letter-spacing: 0.03em;
+        }
+        .tour-price-amount {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .tour-price-unit {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* ── Why item — gradient border glow on hover ── */
+        .why-item {
+            position: relative;
+        }
+        .why-item::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 21px;
+            background: linear-gradient(135deg, rgba(201,160,80,0), rgba(201,160,80,0.25), rgba(201,160,80,0));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+        .why-item:hover::before { opacity: 1; }
+        .why-item > * { position: relative; z-index: 1; }
+
+        /* ── Testimonial avatar ── */
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            border: 2px solid rgba(201,160,80,0.3);
+        }
+        .testimonial-avatar-1 { background: linear-gradient(135deg, #3d2010, #7a4020); color: var(--gold); }
+        .testimonial-avatar-2 { background: linear-gradient(135deg, #0d2a3a, #1a5570); color: var(--gold-light); }
+        .testimonial-avatar-3 { background: linear-gradient(135deg, #1a2a10, #3a5520); color: var(--gold); }
+        .testimonial-meta { flex: 1; }
+
+        /* ── Pre-footer CTA strip ── */
+        .cta-strip {
+            position: relative;
+            padding: 5rem 2rem;
+            overflow: hidden;
+            background: var(--navy-light);
+            border-top: 1px solid rgba(201,160,80,0.12);
+            border-bottom: 1px solid rgba(201,160,80,0.12);
+        }
+        .cta-strip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(201,160,80,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(26,107,138,0.08) 0%, transparent 60%);
+        }
+        .cta-strip-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .cta-strip-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+        .cta-strip-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .cta-strip-title span { color: var(--gold); }
+        .cta-strip-sub {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+        .cta-strip-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ── Gold divider ── */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            max-width: 200px;
+            margin: 0 auto 1.5rem;
+        }
+        .gold-divider::before, .gold-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .gold-divider-dot {
+            width: 6px; height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── Trust badges row ── */
+        .trust-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        .trust-item svg { width: 20px; height: 20px; color: var(--gold); }
+        .trust-item strong { color: var(--white); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- Grain texture + Scroll progress -->
+    <div class="noise-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">KM TRAVEL</div>
+        <div class="loading-subtext">Your Happiness is Our Priority</div>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-trail" id="cursorTrail1"></div>
+    <div class="cursor-trail" id="cursorTrail2"></div>
+    <div class="cursor-trail" id="cursorTrail3"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo" id="navLogo">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 28L20 12L28 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 22H25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>KM Travel</span>
+        </a>
+        <div class="nav-overlay" id="navOverlay"></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tours">Tours</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://wa.me/916372824708" target="_blank" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Book Now</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-palm"></div>
+        <div class="hero-palm-2"></div>
+        <div class="hero-content">
+            <div class="hero-badge" id="heroBadge">Bangalore's Trusted Travel Partner</div>
+            <h1 class="hero-title" id="heroTitle">
+                <span class="line"><span>Your Journey</span></span>
+                <span class="line"><span>Begins Here</span></span>
+            </h1>
+            <p class="hero-subtitle" id="heroSubtitle">
+                Discover the magic of South India with KM Travel — from misty hills of Coorg to serene Kerala backwaters, 
+                from royal Mysore to divine temple trails. We craft journeys that families cherish forever.
+            </p>
+            <div class="hero-ctas" id="heroCtas">
+                <a href="#tours" class="btn btn-primary btn-magnetic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                    Explore Tours
+                </a>
+                <a href="https://wa.me/916372824708" target="_blank" class="btn btn-ghost btn-magnetic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    Book on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item" data-target="500">
+                <div class="stat-number" data-suffix="+">0</div>
+                <div class="stat-label">Happy Travelers</div>
+            </div>
+            <div class="stat-item" data-target="50">
+                <div class="stat-number" data-suffix="+">0</div>
+                <div class="stat-label">Destinations</div>
+            </div>
+            <div class="stat-item" data-target="8600">
+                <div class="stat-number" data-suffix="+">0</div>
+                <div class="stat-label">Instagram Followers</div>
+            </div>
+            <div class="stat-item" data-target="5">
+                <div class="stat-number" data-suffix="+">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tours -->
+    <section class="section" id="tours">
+        <div class="section-header">
+            <span class="section-label">Curated Experiences</span>
+            <h2 class="section-title">Popular South India Tours</h2>
+        </div>
+        <div class="tours-grid">
+            <!-- Mysore + Ooty + Coonoor -->
+            <div class="tour-card">
+                <div class="tour-visual">
+                    <div class="tour-visual-bg tour-visual-mysore"></div>
+                    <div class="tour-overlay"></div>
+                    <div class="reveal-overlay"></div>
+                    <div class="tour-duration">6-7 Days</div>
+                    <div class="tour-badge">⭐ Most Popular</div>
+                    <div class="geo-decoration geo-circle" style="width: 80px; height: 80px; top: 20px; left: 20px; opacity: 0.08;"></div>
+                    <div class="geo-decoration geo-dot" style="bottom: 30px; right: 40px;"></div>
+                    <div class="geo-decoration geo-line" style="bottom: 50px; left: 30px;"></div>
+                </div>
+                <div class="tour-info">
+                    <h3 class="tour-title">Mysore · Ooty · Coonoor</h3>
+                    <p class="tour-desc">A royal journey through palaces and misty hills. Experience Mysore's grandeur, Ooty's tea gardens, and Coonoor's toy train charm in one unforgettable trip.</p>
+                    <div class="tour-price">
+                        <span class="tour-price-from">Starting from</span>
+                        <span class="tour-price-amount">₹8,999</span>
+                        <span class="tour-price-unit">/ person</span>
+                    </div>
+                    <a href="https://wa.me/916372824708?text=Hi! I'm interested in the Mysore Ooty Coonoor 6-7 day tour package." target="_blank" class="tour-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Nandi Hills Day Trip -->
+            <div class="tour-card">
+                <div class="tour-visual">
+                    <div class="tour-visual-bg tour-visual-nandi"></div>
+                    <div class="tour-overlay"></div>
+                    <div class="reveal-overlay"></div>
+                    <div class="tour-duration">1 Day</div>
+                    <div class="geo-decoration geo-circle" style="width: 100px; height: 100px; bottom: -30px; right: -30px; opacity: 0.06;"></div>
+                    <div class="geo-decoration geo-dot" style="top: 40px; left: 40px;"></div>
+                </div>
+                <div class="tour-info">
+                    <h3 class="tour-title">Nandi Hills Sunrise Trip</h3>
+                    <p class="tour-desc">Witness breathtaking sunrise views just outside Bangalore. Perfect for a quick escape — trek, breakfast, and return with memories to last the week.</p>
+                    <div class="tour-price">
+                        <span class="tour-price-from">Starting from</span>
+                        <span class="tour-price-amount">₹799</span>
+                        <span class="tour-price-unit">/ person</span>
+                    </div>
+                    <a href="https://wa.me/916372824708?text=Hi! I'm interested in the Nandi Hills day trip package." target="_blank" class="tour-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kerala Backwaters -->
+            <div class="tour-card">
+                <div class="tour-visual">
+                    <div class="tour-visual-bg tour-visual-kerala"></div>
+                    <div class="tour-overlay"></div>
+                    <div class="reveal-overlay"></div>
+                    <div class="tour-duration">4-5 Days</div>
+                    <div class="geo-decoration geo-circle" style="width: 60px; height: 60px; top: 30px; right: 50px; opacity: 0.1;"></div>
+                    <div class="geo-decoration geo-line" style="top: 60px; left: 20px; width: 60px;"></div>
+                    <div class="geo-decoration geo-dot" style="bottom: 40px; right: 30px;"></div>
+                </div>
+                <div class="tour-info">
+                    <h3 class="tour-title">Kerala Backwaters Escape</h3>
+                    <p class="tour-desc">Glide through serene waterways on a traditional houseboat. Alleppey and Kumarakom await with coconut groves, golden sunsets, and authentic Kerala cuisine.</p>
+                    <div class="tour-price">
+                        <span class="tour-price-from">Starting from</span>
+                        <span class="tour-price-amount">₹11,999</span>
+                        <span class="tour-price-unit">/ person</span>
+                    </div>
+                    <a href="https://wa.me/916372824708?text=Hi! I'm interested in the Kerala Backwaters 4-5 day tour package." target="_blank" class="tour-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Coorg Weekend -->
+            <div class="tour-card">
+                <div class="tour-visual">
+                    <div class="tour-visual-bg tour-visual-coorg"></div>
+                    <div class="tour-overlay"></div>
+                    <div class="reveal-overlay"></div>
+                    <div class="tour-duration">2-3 Days</div>
+                    <div class="geo-decoration geo-circle" style="width: 80px; height: 80px; bottom: 20px; left: 20px; opacity: 0.08;"></div>
+                    <div class="geo-decoration geo-dot" style="top: 30px; right: 30px;"></div>
+                </div>
+                <div class="tour-info">
+                    <h3 class="tour-title">Coorg Weekend Retreat</h3>
+                    <p class="tour-desc">Scotland of India beckons with coffee plantations, misty waterfalls, and homestay warmth. The perfect weekend recharge for families and friends.</p>
+                    <div class="tour-price">
+                        <span class="tour-price-from">Starting from</span>
+                        <span class="tour-price-amount">₹4,499</span>
+                        <span class="tour-price-unit">/ person</span>
+                    </div>
+                    <a href="https://wa.me/916372824708?text=Hi! I'm interested in the Coorg Weekend 2-3 day tour package." target="_blank" class="tour-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Temple Pilgrimage -->
+            <div class="tour-card">
+                <div class="tour-visual">
+                    <div class="tour-visual-bg tour-visual-temple"></div>
+                    <div class="tour-overlay"></div>
+                    <div class="reveal-overlay"></div>
+                    <div class="tour-duration">3-5 Days</div>
+                    <div class="geo-decoration geo-circle" style="width: 90px; height: 90px; top: -20px; left: 50%; transform: translateX(-50%); opacity: 0.06;"></div>
+                    <div class="geo-decoration geo-dot" style="bottom: 50px; left: 40px;"></div>
+                    <div class="geo-decoration geo-line" style="bottom: 30px; right: 30px; width: 50px;"></div>
+                </div>
+                <div class="tour-info">
+                    <h3 class="tour-title">Temple Pilgrimage Tours</h3>
+                    <p class="tour-desc">Sacred journeys to Tirupati, Hampi, Shravanabelagola, and more. Travel with devotion and comfort — we handle every detail of your spiritual sojourn.</p>
+                    <div class="tour-price">
+                        <span class="tour-price-from">Starting from</span>
+                        <span class="tour-price-amount">₹6,999</span>
+                        <span class="tour-price-unit">/ person</span>
+                    </div>
+                    <a href="https://wa.me/916372824708?text=Hi! I'm interested in the Temple Pilgrimage tour package." target="_blank" class="tour-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Corporate Outings -->
+            <div class="tour-card">
+                <div class="tour-visual">
+                    <div class="tour-visual-bg tour-visual-corporate"></div>
+                    <div class="tour-overlay"></div>
+                    <div class="reveal-overlay"></div>
+                    <div class="tour-duration">Custom</div>
+                    <div class="geo-decoration geo-circle" style="width: 70px; height: 70px; bottom: 30px; right: 30px; opacity: 0.1;"></div>
+                    <div class="geo-decoration geo-dot" style="top: 40px; left: 30px;"></div>
+                </div>
+                <div class="tour-info">
+                    <h3 class="tour-title">Corporate Team Outings</h3>
+                    <p class="tour-desc">Strengthen bonds beyond the office. Custom team-building getaways with transport, activities, and stays — tailored to your company's spirit.</p>
+                    <div class="tour-price">
+                        <span class="tour-price-from">Custom quote —</span>
+                        <span class="tour-price-amount">₹2,499+</span>
+                        <span class="tour-price-unit">/ head</span>
+                    </div>
+                    <a href="https://wa.me/916372824708?text=Hi! I'm interested in Corporate Team Outing packages. Please share details." target="_blank" class="tour-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section parallax-container" id="why">
+        <div class="parallax-bg" id="whyParallax"></div>
+        <div class="section-header">
+            <span class="section-label">The KM Travel Difference</span>
+            <h2 class="section-title">Why Choose Us?</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">Safe & Comfortable</h3>
+                <p class="why-desc" data-word-reveal>Your family's safety is our sacred promise. Well-maintained vehicles, verified stays, and 24/7 support on every journey.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">Experienced Drivers</h3>
+                <p class="why-desc" data-word-reveal>Our drivers know every ghat road, every shortcut, every scenic stop. Courteous, punctual, and trained for hill drives.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        <path d="M21 21v-2a4 4 0 0 0-3-3.87"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">Personalized Service</h3>
+                <p class="why-desc" data-word-reveal>No cookie-cutter packages. We listen, understand, and craft trips around your family's rhythm and preferences.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">Best Pricing</h3>
+                <p class="why-desc" data-word-reveal>Transparent rates with no hidden costs. Quality experiences that respect your budget — value you can feel good about.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-bg"></div>
+        <div class="about-content">
+            <div class="about-text">
+                <span class="section-label">Our Story</span>
+                <h2 class="section-title">Trusted by Families,<br>Built with Heart</h2>
+                <p class="about-body">
+                    <strong>KM Travel</strong> isn't just a travel agency — it's a Bangalore family's promise to yours. 
+                    Founded by <strong>Muduli Biswanath (Chintu)</strong>, we started with a simple belief: that every 
+                    family deserves a holiday worth remembering.
+                </p>
+                <p class="about-body">
+                    From arranging comfortable rides for small family getaways to organizing large group pilgrimages 
+                    across South India, we've grown because our travelers keep coming back. They trust us with their 
+                    parents' comfort, their children's excitement, and their own precious time off.
+                </p>
+                <div class="about-highlight">
+                    "Your Happiness is Our Priority!" — This isn't our tagline. It's the reason we exist.
+                </div>
+                <p class="about-body">
+                    Based in the heart of Bengaluru, we specialize in journeys across Karnataka, Kerala, Tamil Nadu, 
+                    and Andhra Pradesh. Whether it's your first trip to Mysore or your annual pilgrimage to Tirupati, 
+                    we treat every booking with the care it deserves.
+                </p>
+            </div>
+            <div class="about-visual">
+                <div class="about-visual-inner">
+                    <div class="about-ring"></div>
+                    <div class="about-ring-2"></div>
+                    <div class="about-center">
+                        <div class="about-center-logo">KM</div>
+                        <div class="about-center-text">
+                            Founded with heart<br>in Bengaluru<br>by Chintu
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+        <div class="section-header">
+            <span class="section-label">Traveler Stories</span>
+            <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="testimonial-text">KM Travel made our Coorg trip absolutely memorable. The driver knew every beautiful spot, and Chintu personally ensured our homestay was perfect for our elderly parents. Already booking our Kerala trip!</p>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar testimonial-avatar-1">PR</div>
+                    <div class="testimonial-meta">
+                        <div class="testimonial-author">Priya & Ramesh</div>
+                        <div class="testimonial-location">Jayanagar, Bangalore</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="testimonial-text">We've used KM Travel for our office team outings three times now. Every time, the planning is seamless, the transport is punctual, and the activities are a hit. Chintu understands what teams need.</p>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar testimonial-avatar-2">AK</div>
+                    <div class="testimonial-meta">
+                        <div class="testimonial-author">Arun Krishnan</div>
+                        <div class="testimonial-location">Koramangala, Bangalore</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="testimonial-text">Our Tirupati pilgrimage was organized so thoughtfully. From the darshan tickets to the prasadam arrangements, everything was handled. My parents were so comfortable throughout the journey. Dhanyavad, KM Travel!</p>
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar testimonial-avatar-3">KM</div>
+                    <div class="testimonial-meta">
+                        <div class="testimonial-author">Lakshmi Devi</div>
+                        <div class="testimonial-location">Malleshwaram, Bangalore</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="section-header">
+            <span class="section-label">Start Your Journey</span>
+            <h2 class="section-title">Get in Touch</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <a href="tel:+916372824708">+91 63728 24708</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/916372824708" target="_blank">+91 63728 24708</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Instagram</h4>
+                        <a href="https://instagram.com/km_travel_chintu" target="_blank">@km_travel_chintu</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Bengaluru, Karnataka</p>
+                    </div>
+                </div>
+                <div class="contact-cta">
+                    <a href="https://wa.me/916372824708?text=Hi Chintu! I'd like to plan a trip with KM Travel. Can you help me?" target="_blank" class="btn btn-primary btn-full btn-magnetic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Preferred Destination</label>
+                        <input type="text" id="destination" name="destination" placeholder="e.g., Coorg, Kerala, Mysore...">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your dream trip..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-footer CTA Strip -->
+    <section class="cta-strip">
+        <div class="cta-strip-inner">
+            <span class="cta-strip-label">Let's Get You Packing</span>
+            <div class="gold-divider"><div class="gold-divider-dot"></div></div>
+            <h2 class="cta-strip-title">Your Perfect South India<br>Journey <span>Awaits You</span></h2>
+            <p class="cta-strip-sub">Tell us your dream destination and travel dates — we'll plan everything so you can focus on the moments that matter. No stress, no guesswork, just great travel.</p>
+            <div class="cta-strip-actions">
+                <a href="https://wa.me/916372824708?text=Hi Chintu! I'd like to plan a trip with KM Travel. Can you help me?" target="_blank" class="btn btn-primary btn-magnetic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    Plan My Trip on WhatsApp
+                </a>
+                <a href="tel:+916372824708" class="btn btn-ghost btn-magnetic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 12.6 19.79 19.79 0 0 1 1.86 4 2 2 0 0 1 3.84 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    Call Chintu Directly
+                </a>
+            </div>
+            <div class="trust-row">
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span><strong>100% Safe</strong> Verified trips</span>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span><strong>24 / 7</strong> Support on tour</span>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span><strong>500+</strong> Happy families</span>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span><strong>5.0 ★</strong> Rated on Google</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">KM Travel</div>
+                <p class="footer-tagline">Your Happiness is Our Priority! Trusted Bangalore-based travel partner for families and groups exploring the beauty of South India.</p>
+                <div class="footer-social">
+                    <a href="https://wa.me/916372824708" target="_blank" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/km_travel_chintu" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="tel:+916372824708" aria-label="Phone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tours">Tours</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-title">Popular Tours</h4>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/916372824708?text=Hi! I'm interested in the Mysore Ooty tour." target="_blank">Mysore & Ooty</a></li>
+                    <li><a href="https://wa.me/916372824708?text=Hi! I'm interested in the Coorg tour." target="_blank">Coorg Weekend</a></li>
+                    <li><a href="https://wa.me/916372824708?text=Hi! I'm interested in the Kerala tour." target="_blank">Kerala Backwaters</a></li>
+                    <li><a href="https://wa.me/916372824708?text=Hi! I'm interested in temple tours." target="_blank">Temple Pilgrimage</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4 class="footer-title">Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+916372824708">+91 63728 24708</a></li>
+                    <li><a href="https://wa.me/916372824708" target="_blank">WhatsApp</a></li>
+                    <li><a href="https://instagram.com/km_travel_chintu" target="_blank">@km_travel_chintu</a></li>
+                    <li>Bengaluru, Karnataka</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                © 2025 KM Travel. All rights reserved. Crafted with care in Bengaluru.
+            </div>
+            <div class="footer-copyright">
+                Muduli Biswanath (Chintu) — Your travel companion.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // KM TRAVEL — VANILLA JS
+        // ============================================================
+
+        (function() {
+            'use strict';
+
+            // Mobile detection
+            const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+
+            // Loading Screen
+            const loadingScreen = document.getElementById('loadingScreen');
+            const navLogo = document.getElementById('navLogo');
+
+            function hideLoadingScreen() {
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                    // Logo entrance animation
+                    navLogo.classList.add('logo-entrance');
+                    setTimeout(() => {
+                        navLogo.classList.remove('logo-entrance');
+                    }, 50);
+                    // Trigger hero animations
+                    setTimeout(() => {
+                        document.getElementById('heroBadge').classList.add('visible');
+                        document.getElementById('heroTitle').classList.add('visible');
+                        document.getElementById('heroSubtitle').classList.add('visible');
+                        document.getElementById('heroCtas').classList.add('visible');
+                    }, 300);
+                }, 2500);
+            }
+
+            window.addEventListener('load', hideLoadingScreen);
+
+            // Custom Cursor with Gold Trail
+            if (!isMobile) {
+                const cursor = document.getElementById('cursor');
+                const cursorDot = document.getElementById('cursorDot');
+                const trails = [
+                    document.getElementById('cursorTrail1'),
+                    document.getElementById('cursorTrail2'),
+                    document.getElementById('cursorTrail3')
+                ];
+
+                let mouseX = 0, mouseY = 0;
+                let cursorX = 0, cursorY = 0;
+                let dotX = 0, dotY = 0;
+                const trailPositions = trails.map(() => ({ x: 0, y: 0 }));
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                // Hover states for interactive elements
+                const interactiveElements = document.querySelectorAll('a, button, .btn, .tour-card, .why-item, .testimonial-card, .contact-item');
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+
+                function animateCursor() {
+                    // Smooth follow for main cursor
+                    cursorX += (mouseX - cursorX) * 0.15;
+                    cursorY += (mouseY - cursorY) * 0.15;
+                    cursor.style.left = cursorX + 'px';
+                    cursor.style.top = cursorY + 'px';
+
+                    // Faster follow for dot
+                    dotX += (mouseX - dotX) * 0.35;
+                    dotY += (mouseY - dotY) * 0.35;
+                    cursorDot.style.left = dotX + 'px';
+                    cursorDot.style.top = dotY + 'px';
+
+                    // Trails with delay
+                    trails.forEach((trail, i) => {
+                        const delay = (i + 1) * 0.12;
+                        trailPositions[i].x += (mouseX - trailPositions[i].x) * delay;
+                        trailPositions[i].y += (mouseY - trailPositions[i].y) * delay;
+                        trail.style.left = trailPositions[i].x + 'px';
+                        trail.style.top = trailPositions[i].y + 'px';
+                        trail.style.opacity = [0.6, 0.4, 0.25][i];
+                    });
+
+                    requestAnimationFrame(animateCursor);
+                }
+
+                animateCursor();
+            }
+
+            // Navigation scroll effect
+            const nav = document.getElementById('nav');
+            let lastScrollY = 0;
+
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                if (currentScrollY > 100) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+                lastScrollY = currentScrollY;
+            }, { passive: true });
+
+            // Mobile menu toggle
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navLinks = document.getElementById('navLinks');
+            const navOverlay = document.getElementById('navOverlay');
+
+            function toggleMenu() {
+                navLinks.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                const spans = mobileToggle.querySelectorAll('span');
+                if (navLinks.classList.contains('active')) {
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    spans[0].style.transform = '';
+                    spans[1].style.opacity = '';
+                    spans[2].style.transform = '';
+                }
+            }
+
+            mobileToggle.addEventListener('click', toggleMenu);
+            navOverlay.addEventListener('click', toggleMenu);
+
+            // Close mobile menu on link click
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('.tour-card, .why-item, .testimonial-card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Number counter animation — each stat-item observed individually
+            function animateSingleCounter(item) {
+                const numberEl = item.querySelector('.stat-number');
+                if (!numberEl) return;
+                const target = parseInt(item.dataset.target);
+                const suffix = numberEl.dataset.suffix || '';
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(eased * target);
+                    numberEl.textContent = current.toLocaleString() + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                }
+
+                requestAnimationFrame(updateCounter);
+            }
+
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        animateSingleCounter(entry.target);
+                        statObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.stat-item').forEach(el => {
+                statObserver.observe(el);
+            });
+
+            // Word by word text reveal
+            function setupWordReveal() {
+                const elements = document.querySelectorAll('[data-word-reveal]');
+                elements.forEach(el => {
+                    const text = el.textContent;
+                    const words = text.split(' ');
+                    el.innerHTML = '';
+                    words.forEach((word, i) => {
+                        const span = document.createElement('span');
+                        span.className = 'word-reveal';
+                        span.textContent = word + ' ';
+                        span.style.transitionDelay = (i * 0.08) + 's';
+                        el.appendChild(span);
+                    });
+                });
+
+                const wordObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const words = entry.target.querySelectorAll('.word-reveal');
+                            words.forEach(word => word.classList.add('visible'));
+                        }
+                    });
+                }, { threshold: 0.3 });
+
+                elements.forEach(el => wordObserver.observe(el));
+            }
+
+            setupWordReveal();
+
+            // Parallax effect for about background
+            const aboutSection = document.getElementById('about');
+            const aboutBg = aboutSection ? aboutSection.querySelector('.about-bg') : null;
+
+            if (aboutBg && !isMobile) {
+                window.addEventListener('scroll', () => {
+                    const rect = aboutSection.getBoundingClientRect();
+                    const scrollProgress = -rect.top / window.innerHeight;
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        aboutBg.style.transform = `translateY(${scrollProgress * 50}px)`;
+                    }
+                }, { passive: true });
+            }
+
+            // Parallax for why section background
+            const whyParallax = document.getElementById('whyParallax');
+            if (whyParallax && !isMobile) {
+                window.addEventListener('scroll', () => {
+                    const whySection = document.getElementById('why');
+                    const rect = whySection.getBoundingClientRect();
+                    const scrollProgress = -rect.top / window.innerHeight;
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        whyParallax.style.transform = `translateY(${scrollProgress * 80}px) scale(1.1)`;
+                    }
+                }, { passive: true });
+            }
+
+            // Hero background image parallax on scroll
+            const heroBg = document.querySelector('.hero-bg');
+            if (heroBg && !isMobile) {
+                window.addEventListener('scroll', () => {
+                    const scrollY = window.scrollY;
+                    heroBg.style.backgroundPositionY = `calc(center + ${scrollY * 0.28}px)`;
+                }, { passive: true });
+            }
+
+            // Tour card image parallax — shift background-position as card scrolls through viewport
+            const tourCardBgs = document.querySelectorAll('.tour-visual-bg');
+            if (!isMobile && tourCardBgs.length) {
+                window.addEventListener('scroll', () => {
+                    tourCardBgs.forEach(bg => {
+                        const card = bg.closest('.tour-card');
+                        if (!card) return;
+                        const rect = card.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                            const shift = (progress - 0.5) * 50;
+                            bg.style.backgroundPositionY = `calc(50% + ${shift}px)`;
+                        }
+                    });
+                }, { passive: true });
+            }
+
+            // Magnetic button effect
+            if (!isMobile) {
+                document.querySelectorAll('.btn-magnetic').forEach(btn => {
+                    btn.addEventListener('mousemove', (e) => {
+                        const rect = btn.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+                    });
+
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = '';
+                    });
+                });
+            }
+
+            // Contact form handler
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(contactForm);
+                    const name = formData.get('name');
+                    const phone = formData.get('phone');
+                    const destination = formData.get('destination');
+                    const message = formData.get('message');
+
+                    const whatsappText = `Hi KM Travel! I'm ${name} (${phone}). Interested in: ${destination || 'a trip'}. Message: ${message || 'Please contact me.'}`;
+                    const whatsappUrl = `https://wa.me/916372824708?text=${encodeURIComponent(whatsappText)}`;
+                    window.open(whatsappUrl, '_blank');
+                });
+            }
+
+            // Reveal animations for sections
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.section-header').forEach(header => {
+                            header.style.opacity = '1';
+                            header.style.transform = 'translateY(0)';
+                        });
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.section').forEach(section => {
+                const header = section.querySelector('.section-header');
+                if (header) {
+                    header.style.opacity = '0';
+                    header.style.transform = 'translateY(30px)';
+                    header.style.transition = 'all 0.8s ease';
+                }
+                sectionObserver.observe(section);
+            });
+
+            // Scroll progress bar
+            const scrollProgress = document.getElementById('scrollProgress');
+            if (scrollProgress) {
+                window.addEventListener('scroll', () => {
+                    const scrollTop = window.scrollY;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                    scrollProgress.style.width = pct + '%';
+                }, { passive: true });
+            }
+
+            // Add js-ready class to body
+            document.body.classList.add('js-ready');
+
+            // Performance: disable complex animations when tab is hidden
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    document.body.style.animationPlayState = 'paused';
+                } else {
+                    document.body.style.animationPlayState = 'running';
+                }
+            });
+
+        })();
+    </script>    <!-- Floating WhatsApp CTA -->
+    <a class="whatsapp-float" href="https://wa.me/916372824708?text=Hi Chintu! I'd like to plan a trip with KM Travel." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        <span>Chat with Chintu</span>
+    </a>
+
+</body>
+</html>
